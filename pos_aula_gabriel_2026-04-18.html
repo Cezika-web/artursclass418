@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Gabriel — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    /* Vocabulary boxes */
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* Transcrição / gravação buttons */
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    /* Homework box */
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    /* ===== TALK TIME – TABELA RETANGULAR ===== */
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff; /* azul clarinho */
+    }
+
+    .row-student{
+      background:#e8f7ef; /* verde clarinho */
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Passado, presente, possessivos e rotina na universidade</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Gabriel &nbsp;•&nbsp;
+            <strong>Data:</strong> 18/04/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Resumo da aula sobre rotina universitária, passado e presente, possessivos, transporte e revisão com would you rather.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Nesta aula, você falou bastante sobre sua nova rotina na <strong>universidade</strong>, especialmente sobre horários, transporte, colegas, estrutura do campus e materiais de estudo. A conversa começou com a experiência da viagem e da ida para a faculdade, e trabalhamos a diferença entre <em>How did you go?</em> e <em>How did it go?</em>, entendendo que a primeira pergunta fala do <strong>meio / maneira</strong> como você foi, enquanto a segunda fala de <strong>como foi a situação / experiência</strong>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Depois, você contou em inglês sobre a viagem de ônibus, a ida até a <em>bus station</em>, o fato de ter se sentado ao lado de uma senhora e a conversa que teve com ela. Nesse momento, a aula focou bastante em <strong>ajustar frases no passado</strong>, porque você já consegue montar muitas sentenças, mas ainda precisa de mais segurança para mudar corretamente o verbo para passado ou presente. Trabalhamos exemplos como <em>I went to the bus station</em>, <em>I sat next to an old woman</em> e <em>She talked to me</em>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Também conversamos sobre a vida dessa senhora, o fato de ela ter muitos filhos, ter sido uma <em>congresswoman</em> e ter sido roubada. A partir disso, revisamos a diferença entre usar verbos no presente e no passado, além de um ponto muito importante: o uso dos <strong>possessivos</strong>. Foi reforçado que, quando você quer falar da vida dela ou do filho dela, deve usar <em>her life</em> e <em>her son</em>, e não <em>your life</em> ou <em>your son</em>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Em seguida, você falou sobre a estrutura da universidade, os <em>lockers</em>, os <em>textbooks</em>, a energia solar, o ar-condicionado nas salas e o curso de <em>software engineering</em>. Entraram frases úteis como <em>I just got to university</em>, <em>I just started university</em>, <em>All the university is technological</em> e vocabulário ligado ao seu contexto real de estudos.
+            </p>
+            <p style="margin:0;">
+              No final, fizemos uma parte mais leve com o jogo <em>would you rather</em>, em que apareceram expressões novas como <em>freeze to death</em>, <em>get paid for reading books</em>, <em>permanent itch</em>, <em>scratch</em>, <em>photographic memory</em> e <em>no matter how much I sleep</em>. A aula terminou com um foco bem claro para as próximas semanas: continuar fortalecendo a transformação de sentenças entre <strong>presente, passado e futuro</strong>, algo que já apareceu bastante na sua fala e que será o próximo passo para melhorar ainda mais sua comunicação.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>Bus station</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) rodoviária / terminal de ônibus</em><br>
+                <small>I went to the bus station.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>Textbook</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) livro didático / livro de estudo</em><br>
+                <small>I keep my textbooks in my locker.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Transporte e rotina</h3>
+            <ul>
+              <li><strong>bus station</strong> – rodoviária / terminal de ônibus</li>
+              <li><strong>by car</strong> – de carro</li>
+              <li><strong>by van</strong> – de van</li>
+              <li><strong>next to</strong> – ao lado de</li>
+              <li><strong>arrive</strong> – chegar</li>
+              <li><strong>get to</strong> – chegar a</li>
+              <li><strong>wake up</strong> – acordar</li>
+              <li><strong>midday</strong> – meio-dia</li>
+              <li><strong>air conditioner</strong> – ar-condicionado</li>
+            </ul>
+
+            <h3>Universidade e estudos</h3>
+            <ul>
+              <li><strong>locker</strong> – armário / locker</li>
+              <li><strong>textbook</strong> – livro didático / livro de estudo</li>
+              <li><strong>software engineering</strong> – engenharia de software</li>
+              <li><strong>coding</strong> – programação / codificação</li>
+              <li><strong>solar energy</strong> – energia solar</li>
+              <li><strong>technological</strong> – tecnológico(a)</li>
+              <li><strong>course</strong> – curso</li>
+              <li><strong>PhD</strong> – doutorado</li>
+              <li><strong>professor</strong> – professor universitário</li>
+            </ul>
+
+            <h3>Pessoas e descrição</h3>
+            <ul>
+              <li><strong>old woman</strong> – senhora / mulher idosa</li>
+              <li><strong>old lady</strong> – senhora</li>
+              <li><strong>grandma</strong> – avó</li>
+              <li><strong>the oldest son</strong> – o filho mais velho</li>
+              <li><strong>congresswoman</strong> – deputada / congressista</li>
+              <li><strong>introverted</strong> – introvertido(a)</li>
+            </ul>
+
+            <h3>Gramática e verbos</h3>
+            <ul>
+              <li><strong>How did it go?</strong> – como foi? / como correu?</li>
+              <li><strong>How did you go?</strong> – como você foi?</li>
+              <li><strong>went</strong> – foi (passado de go)</li>
+              <li><strong>sat</strong> – sentei / sentou (passado de sit)</li>
+              <li><strong>talked</strong> – falou / conversou</li>
+              <li><strong>told</strong> – disse / contou</li>
+              <li><strong>has</strong> – tem (3ª pessoa do singular)</li>
+              <li><strong>does / doesn’t</strong> – auxiliar do presente com he / she / it</li>
+              <li><strong>did</strong> – auxiliar do passado</li>
+              <li><strong>her</strong> – dela</li>
+              <li><strong>your</strong> – seu / sua</li>
+            </ul>
+
+            <h3>Vocabulário do jogo final</h3>
+            <ul>
+              <li><strong>freeze to death</strong> – congelar até morrer</li>
+              <li><strong>get paid</strong> – receber pagamento</li>
+              <li><strong>permanent itch</strong> – coceira permanente</li>
+              <li><strong>scratch</strong> – coçar</li>
+              <li><strong>sneeze</strong> – espirrar</li>
+              <li><strong>photographic memory</strong> – memória fotográfica</li>
+              <li><strong>no matter how much I sleep</strong> – não importa o quanto eu durma</li>
+              <li><strong>save one person</strong> – salvar uma pessoa</li>
+              <li><strong>strangers</strong> – desconhecidos</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>How did it go?</li>
+              <li>How did you go?</li>
+              <li>I went to the bus station.</li>
+              <li>I sat next to an old woman.</li>
+              <li>She talked to me.</li>
+              <li>She has nine sons.</li>
+              <li>She was a congresswoman.</li>
+              <li>She was going to visit her oldest son.</li>
+              <li>The man took her bag and sprinted.</li>
+              <li>I just got to university.</li>
+              <li>I just started university.</li>
+              <li>I know two people from Sorocaba.</li>
+              <li>I don’t interact much.</li>
+              <li>All the university is technological.</li>
+              <li>I have four textbooks.</li>
+              <li>All the classes have air conditioners.</li>
+              <li>I’d rather freeze to death.</li>
+              <li>I’d rather have a permanent itch that I can’t scratch.</li>
+              <li>I’d rather have a photographic memory.</li>
+              <li>I’d rather save one person that I love.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>How did you go? x How did it go?</strong> Revisamos que <em>How did you go?</em> pergunta sobre o meio / maneira de ir, enquanto <em>How did it go?</em> fala sobre como foi a situação ou experiência.</li>
+              <li><strong>Go no passado:</strong> ao contar uma história passada, o correto é <em>I went</em>, não <em>I go</em>. Ex.: <em>I went to the bus station.</em></li>
+              <li><strong>Was going x went:</strong> <em>I was going</em> significa <strong>eu estava indo</strong>, ação em andamento no passado. Já <em>I went</em> significa <strong>eu fui</strong>.</li>
+              <li><strong>Sit no passado:</strong> o passado de <em>sit</em> é <em>sat</em>, não <em>sitted</em>. Ex.: <em>I sat next to an old woman.</em></li>
+              <li><strong>3ª pessoa do singular no presente:</strong> em frases como <em>She has nine sons</em>, o verbo precisa combinar com <em>she</em>. Por isso, usamos <em>has</em>, não <em>have</em>.</li>
+              <li><strong>Negação no passado:</strong> para negar no passado, usamos <em>did</em> + verbo na forma base. Ex.: <em>She didn’t tell me</em>, e não <em>she don’t told me</em>.</li>
+              <li><strong>Talk x tell:</strong> no contexto de “ela não me disse”, o verbo mais natural era <em>tell</em>, não <em>talk</em>. Por isso, a forma correta ficou <em>She didn’t tell me</em>.</li>
+              <li><strong>Your x her:</strong> houve repetição do uso de <em>your</em> quando o sentido era <strong>dela</strong>. Em inglês, isso precisa ficar claro. O correto foi <em>her life</em>, <em>her son</em> e <em>her bag</em>.</li>
+              <li><strong>Professor x teacher:</strong> quando o contexto é universidade, <em>professor</em> funciona bem em inglês para um docente universitário.</li>
+              <li><strong>Technological:</strong> em vez de dizer <em>all the university is tecnologia</em>, a correção foi <em>All the university is technological</em>.</li>
+              <li><strong>Fluidez geral:</strong> você falou bem mais do que na aula anterior, ficou claro e comunicou as ideias com mais segurança. O principal ponto de atenção agora é ajustar melhor <strong>verbos no passado e no presente</strong>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+            <a
+              class="media-btn"
+              href="https://youtu.be/gVqxaeQnSDo"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">63%</span></td>
+                <td class="talk-time">~32 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Gabriel</span></td>
+                <td><span class="talk-percent">37%</span></td>
+                <td class="talk-time">~18 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Lembrar de ler o pós-aula de 2 a 3x na semana.</li>
+            </ul>
+            <p style="margin:6px 0 0 0;">
+              <a
+                href="https://babadum.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn secondary"
+                style="padding:8px 12px;border-radius:8px;font-weight:700;"
+              >
+                🎮 Abrir tarefa de casa (Babadum)
+              </a>
+            </p>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
